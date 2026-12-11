@@ -1,0 +1,15 @@
+Rules = [
+    # Table khali nahi honi chahiye
+    RowCount > 0,
+
+    # Humidity 0 se 100 ke beech (>= aur <= isliye, kyunki DQDL ka "between" dono end chhod deta hai)
+    ColumnValues "humidity" >= 0,
+    ColumnValues "humidity" <= 100,
+
+    # Rain negative nahi honi chahiye
+    ColumnValues "rain_mm" >= 0,
+
+    # city aur temperature par rule dheela: kam se kam 80% rows mein value honi chahiye (null allowed)
+    Completeness "city" >= 0.8,
+    Completeness "temperature_c" >= 0.8
+]
